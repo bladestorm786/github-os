@@ -1,0 +1,7 @@
+# Test-only layer on top of the published GitHub OS image: enables SSH so the
+# test can log in, and auto-login so we can screenshot the desktop.
+# None of this is in the real image.
+ARG IMAGE=ghcr.io/bladestorm786/github-os:latest
+FROM ${IMAGE}
+RUN systemctl enable sshd && \
+    printf '[daemon]\nAutomaticLoginEnable=True\nAutomaticLogin=tester\nWaylandEnable=true\n' > /etc/gdm/custom.conf

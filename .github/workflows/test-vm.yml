@@ -1,0 +1,132 @@
+name: Boot test (VM)
+
+# Boots the published GitHub OS image in a real virtual machine and checks it works.
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Build GitHub OS image"]
+    types: [completed]
+    branches: [main]
+  push:
+    branches: [main]
+    paths: [".github/workflows/test-vm.yml", "tests/vm/**"]
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  boot:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache
+          df -h /
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -l /dev/kvm
+
+      - name: Install QEMU
+        run: sudo apt-get update && sudo apt-get install -y qemu-system-x86 qemu-utils socat imagemagick
+
+      - name: Build test layer (adds SSH + auto-login only)
+        run: |
+          IMAGE="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/github-os:latest"
+          echo "${{ secrets.GITHUB_TOKEN }}" | sudo podman login ghcr.io -u "${{ github.actor }}" --password-stdin
+          sudo podman pull "$IMAGE"
+          sudo podman inspect "$IMAGE" --format 'Testing image digest: {{.Digest}}'
+          sudo podman build --build-arg IMAGE="$IMAGE" -t localhost/github-os-test:latest tests/vm
+
+      - name: Make a VM disk with bootc-image-builder
+        run: |
+          ssh-keygen -t ed25519 -N "" -f ~/.ssh/vmkey -q
+          cat > config.toml <<EOF
+          [[customizations.user]]
+          name = "tester"
+          password = "github-os"
+          key = "$(cat ~/.ssh/vmkey.pub)"
+          groups = ["wheel"]
+          EOF
+          mkdir -p output
+          sudo podman run --rm --privileged --pull=newer \
+            --security-opt label=type:unconfined_t \
+            -v ./config.toml:/config.toml:ro \
+            -v ./output:/output \
+            -v /var/lib/containers/storage:/var/lib/containers/storage \
+            quay.io/centos-bootc/bootc-image-builder:latest \
+            --type qcow2 --rootfs btrfs \
+            localhost/github-os-test:latest
+          sudo chown -R "$USER" output
+          ls -lh output/qcow2
+
+      - name: Boot the VM
+        run: |
+          qemu-img resize output/qcow2/disk.qcow2 30G
+          qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 8G \
+            -drive file=output/qcow2/disk.qcow2,if=virtio \
+            -nic user,model=virtio-net-pci,hostfwd=tcp::2222-:22 \
+            -device virtio-vga -display none \
+            -monitor unix:/tmp/mon.sock,server,nowait \
+            -serial file:serial.log -daemonize
+          for i in $(seq 1 60); do
+            if ssh -i ~/.ssh/vmkey -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
+                 -o ConnectTimeout=5 tester@localhost true 2>/dev/null; then
+              echo "SSH up after ~$((i*5))s"; exit 0
+            fi
+            sleep 5
+          done
+          echo "VM never came up"; tail -50 serial.log; exit 1
+
+      - name: Run checks inside GitHub OS
+        id: checks
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          OPTS="-i $HOME/.ssh/vmkey -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null"
+          scp $OPTS -P 2222 tests/vm/checks.sh tester@localhost:checks.sh
+          ssh $OPTS -p 2222 tester@localhost "GITHUB_TOKEN=$TOKEN bash checks.sh </dev/null" 2>&1 | tee results.txt
+          exit "${PIPESTATUS[0]}"
+
+      - name: Screenshot the desktop with a GitHub app open
+        if: always()
+        run: |
+          SSH="ssh -i $HOME/.ssh/vmkey -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null tester@localhost"
+          shot() { echo "screendump /tmp/$1.ppm" | socat - UNIX-CONNECT:/tmp/mon.sock >/dev/null; sleep 2; convert /tmp/$1.ppm $1.png || true; }
+          shot 1-after-boot
+          # Skip GNOME's first-login tour, then log in again automatically.
+          $SSH 'mkdir -p ~/.config && echo yes > ~/.config/gnome-initial-setup-done' || true
+          $SSH 'echo github-os | sudo -S -p "" systemctl restart gdm' || true
+          sleep 40
+          shot 2-desktop
+          # Launch the sandboxed LocalSend (installed from GitHub) on the desktop.
+          $SSH 'export XDG_RUNTIME_DIR=/run/user/$(id -u) WAYLAND_DISPLAY=wayland-0 DISPLAY=:0; nohup ~/.local/bin/localsend > /tmp/localsend.log 2>&1 &' || true
+          sleep 30
+          shot 3-localsend
+          $SSH 'cat /tmp/localsend.log; journalctl --user -b --no-pager | tail -40' > app-log.txt 2>&1 || true
+
+      - name: Collect logs
+        if: always()
+        run: |
+          SSH="ssh -i $HOME/.ssh/vmkey -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null tester@localhost"
+          $SSH 'echo github-os | sudo -S -p "" journalctl -b --no-pager -p warning | tail -200' > journal.txt 2>&1 || true
+          echo "system_powerdown" | socat - UNIX-CONNECT:/tmp/mon.sock || true
+
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: vm-test-results
+          path: |
+            results.txt
+            *.png
+            serial.log
+            journal.txt
+            app-log.txt
