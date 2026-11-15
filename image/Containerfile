@@ -1,0 +1,33 @@
+# GitHub OS: Fedora Silverblue (GNOME, image-based) + ghos, the GitHub app manager.
+#
+# Build:   podman build -f image/Containerfile -t github-os .
+# Switch an existing Fedora Atomic machine to it:
+#          sudo bootc switch ghcr.io/<you>/github-os:latest
+ARG FEDORA_VERSION=43
+FROM quay.io/fedora/fedora-silverblue:${FEDORA_VERSION}
+
+# System files: catalog, auto-update units, shell setup.
+COPY image/files/ /
+
+# The package manager itself.
+COPY ghos/ghos.py /usr/bin/ghos
+
+# bubblewrap = the app sandbox; gh = GitHub login (higher API limits) and attestation checks.
+RUN dnf -y install bubblewrap gh && dnf clean all
+
+# Keep every user's GitHub apps up to date automatically, brand the OS
+# (ID stays "fedora" so Fedora tooling keeps working), and smoke-test ghos.
+RUN set -eux; \
+    chmod 0755 /usr/bin/ghos; \
+    systemctl --global enable ghos-update.timer; \
+    sed -i \
+      -e 's/^NAME=.*/NAME="GitHub OS"/' \
+      -e 's/^PRETTY_NAME=.*/PRETTY_NAME="GitHub OS (Fedora Silverblue base)"/' \
+      /usr/lib/os-release; \
+    ghos --version
+
+LABEL org.opencontainers.image.title="GitHub OS" \
+      org.opencontainers.image.description="A Fedora Atomic desktop where apps come straight from GitHub releases" \
+      containers.bootc="1"
+
+RUN bootc container lint

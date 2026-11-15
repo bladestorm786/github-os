@@ -1,0 +1,10 @@
+Welcome to GitHub OS!
+
+Your apps come straight from GitHub releases:
+  ghos search editor          find apps (curated catalog first)
+  ghos install obsidian       install from the catalog
+  ghos install owner/repo     install any GitHub project that publishes Linux builds
+  ghos list                   see what's installed
+  ghos update                 update everything (also runs daily by itself)
+
+Tip: run `gh auth login` once for higher GitHub API limits.

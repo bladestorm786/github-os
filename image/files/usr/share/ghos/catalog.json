@@ -1,0 +1,22 @@
+{
+  "about": "GitHub OS curated catalog. Apps listed here install without a trust prompt. Keys are short names (ghos install <name>). Optional fields: asset = regex picking the right download ({arch} is replaced with x86_64/aarch64); sandbox = true/false to override the default. Admins can add /etc/ghos/catalog.json and users ~/.local/share/ghos/catalog.json.",
+  "apps": {
+    "ripgrep":   { "repo": "BurntSushi/ripgrep",        "description": "Fast recursive search (rg)" },
+    "fd":        { "repo": "sharkdp/fd",                "description": "Simple, fast alternative to find" },
+    "bat":       { "repo": "sharkdp/bat",               "description": "cat with syntax highlighting" },
+    "fzf":       { "repo": "junegunn/fzf",              "description": "Command-line fuzzy finder" },
+    "zoxide":    { "repo": "ajeetdsouza/zoxide",        "description": "Smarter cd command" },
+    "eza":       { "repo": "eza-community/eza",         "description": "Modern ls replacement" },
+    "delta":     { "repo": "dandavison/delta",          "description": "Syntax-highlighting pager for git diffs" },
+    "starship":  { "repo": "starship/starship",         "description": "Fast, customisable shell prompt" },
+    "lazygit":   { "repo": "jesseduffield/lazygit",     "description": "Terminal UI for git" },
+    "btop":      { "repo": "aristocratos/btop",         "description": "Resource monitor" },
+    "yazi":      { "repo": "sxyazi/yazi",               "description": "Terminal file manager" },
+    "neovim":    { "repo": "neovim/neovim",             "description": "Vim-based text editor", "asset": "\\.tar\\.gz$" },
+    "helix":     { "repo": "helix-editor/helix",        "description": "Post-modern modal text editor", "asset": "-linux\\.tar\\.xz$" },
+    "obsidian":  { "repo": "obsidianmd/obsidian-releases", "description": "Markdown knowledge base", "asset": "\\.AppImage$" },
+    "localsend": { "repo": "localsend/localsend",       "description": "Share files to nearby devices (AirDrop alternative)", "asset": "\\.AppImage$" },
+    "joplin":    { "repo": "laurent22/joplin",          "description": "Note-taking and to-do app", "asset": "\\.AppImage$" },
+    "freetube":  { "repo": "FreeTubeApp/FreeTube",      "description": "Private YouTube client", "asset": "\\.AppImage$" }
+  }
+}
