@@ -7,12 +7,9 @@ on:
     workflows: ["Build GitHub OS image"]
     types: [completed]
     branches: [main]
-  push:
-    branches: [main]
-    paths: [".github/workflows/test-vm.yml", "tests/vm/**"]
 
 permissions:
-  contents: read
+  contents: write   # to publish screenshots to the vm-test-results branch
   packages: read
 
 jobs:
@@ -119,6 +116,19 @@ jobs:
           SSH="ssh -i $HOME/.ssh/vmkey -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null tester@localhost"
           $SSH 'echo github-os | sudo -S -p "" journalctl -b --no-pager -p warning | tail -200' > journal.txt 2>&1 || true
           echo "system_powerdown" | socat - UNIX-CONNECT:/tmp/mon.sock || true
+
+      - name: Publish results to the vm-test-results branch
+        if: always()
+        run: |
+          echo "----- app log -----"; cat app-log.txt || true
+          mkdir -p /tmp/results
+          cp -f *.png results.txt app-log.txt journal.txt serial.log /tmp/results/ 2>/dev/null || true
+          cd /tmp/results
+          git init -q -b vm-test-results
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -qm "VM test results for ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" HEAD:vm-test-results
 
       - uses: actions/upload-artifact@v5
         if: always()

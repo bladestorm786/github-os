@@ -325,6 +325,27 @@ class EndToEnd(unittest.TestCase):
         wrapper = (self.paths.bin / "hello").read_text()
         self.assertIn("--bind " + str(self.paths.appdata / "acme--hello"), wrapper)
 
+    @unittest.skipUnless(shutil.which("bwrap"), "bubblewrap not installed")
+    def test_sandbox_hides_home_even_when_run_from_home(self):
+        if subprocess.run(["bwrap", "--ro-bind", "/", "/", "true"], capture_output=True,
+                          check=False).returncode != 0:
+            self.skipTest("bwrap can't create namespaces here")
+        self.gh.add("acme/cat", "v1", {"cat-linux-amd64": Path(shutil.which("cat")).read_bytes()})
+        self.assertEqual(self.run_ghos("install", "--sandbox", "acme/cat"), 0)
+        home = self.paths.home
+        (home / "secret.txt").write_text("top secret")
+        (home / "project").mkdir()
+        (home / "project" / "file.txt").write_text("visible")
+        secret = str(home / "secret.txt")
+        # Run from inside a project folder: that folder is visible, home isn't.
+        r = self.run_cmd("cat", "file.txt", cwd=home / "project")
+        self.assertEqual(r.stdout, "visible", r.stderr)
+        self.assertNotEqual(self.run_cmd("cat", secret, cwd=home / "project").returncode, 0)
+        # Run from home itself (the case the VM test caught) or from /: still hidden.
+        for cwd in (home, Path("/")):
+            r = self.run_cmd("cat", secret, cwd=cwd)
+            self.assertNotEqual(r.returncode, 0, f"secret readable from {cwd}: {r.stdout}")
+
 
 @unittest.skipUnless(os.environ.get("GHOS_NETWORK_TESTS") == "1", "set GHOS_NETWORK_TESTS=1")
 class RealDownload(unittest.TestCase):

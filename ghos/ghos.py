@@ -416,7 +416,7 @@ def trust_report(repo: dict, release: dict) -> tuple[list[str], list[str]]:
     if age is not None:
         facts.append(f"repo is {age // 365}y {age % 365 // 30}m old" if age >= 365 else f"repo is {age} days old")
     lic = (repo.get("license") or {}).get("spdx_id")
-    facts.append(f"licence {lic}" if lic and lic != "NOASSERTION" else "no licence")
+    facts.append(f"licence {lic}" if lic and lic != "NOASSERTION" else "licence not identified")
     rel_age = _age_days(release.get("published_at"))
     if rel_age is not None:
         facts.append(f"release {release.get('tag_name')} published {rel_age} days ago")
@@ -430,7 +430,7 @@ def trust_report(repo: dict, release: dict) -> tuple[list[str], list[str]]:
     if repo.get("fork"):
         warns.append("this is a fork of another project")
     if not lic or lic == "NOASSERTION":
-        warns.append("no open-source licence detected")
+        warns.append("GitHub couldn't identify an open-source licence")
     if rel_age is not None and rel_age > 730:
         warns.append("latest release is over 2 years old")
     if release.get("prerelease"):
@@ -567,10 +567,23 @@ def write_wrapper(paths: Paths, name: str, target: Path, app_dir: Path, appdata:
                      ' --ro-bind-try "$R/pulse" "$R/pulse"'
                      ' --ro-bind-try "$R/pipewire-0" "$R/pipewire-0"'
                      ' --setenv XDG_RUNTIME_DIR "$R"')
+        base = f"{shlex.join(args)}{extra}"
+        tail = f'{shlex.quote(str(target))} "$@"'
+        if gui:
+            lines.append(f"exec {base} {tail}")
         else:
-            # CLI tools get the directory you run them from, nothing else.
-            extra = ' --bind "$PWD" "$PWD" --chdir "$PWD"'
-        lines.append(f"exec {shlex.join(args)}{extra} {shlex.quote(str(target))} \"$@\"")
+            # CLI tools get the folder you run them from, and nothing else of yours.
+            # Run from your home folder (or above it) they get nothing, or the
+            # sandbox would see all of home.
+            lines += [
+                'H=$(cd "$HOME" 2>/dev/null && pwd -P) P=$(pwd -P)',
+                'case "$HOME/|$H/" in',
+                '  "${PWD%/}"/*|*"|${P%/}"/*)',
+                f'    exec {base} --chdir "$HOME" {tail} ;;',
+                '  *)',
+                f'    exec {base} --bind "$PWD" "$PWD" --chdir "$PWD" {tail} ;;',
+                "esac",
+            ]
     else:
         lines.append(f'exec {shlex.quote(str(target))} "$@"')
     wrapper.write_text("\n".join(lines) + "\n")
