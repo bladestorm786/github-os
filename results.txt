@@ -1,0 +1,98 @@
+Warning: Permanently added '[localhost]:2222' (ED25519) to the list of known hosts.
+=== System ===
+PASS  OS identifies as GitHub OS
+PASS  booted from the GitHub OS image
+      
+      We trust you have received the usual lecture from the local System
+      Administrator. It usually boils down to these three things:
+      
+          #1) Respect the privacy of others.
+          #2) Think before you type.
+          #3) With great power comes great responsibility.
+      
+PASS  system finished booting
+      running
+PASS  graphical login (GDM) running
+      active
+PASS  ghos installed
+      ghos 0.1.0
+PASS  bubblewrap + gh installed
+      bubblewrap 0.12.0
+      gh version 2.87.3 (2026-02-23)
+PASS  daily auto-update timer on
+      enabled
+PASS  welcome message on first shell
+
+=== Installing real apps from GitHub ===
+PASS  install ripgrep, fd, neovim (catalog)
+      ! GitHub couldn't identify an open-source licence
+      :: BurntSushi/ripgrep 16.0.0  (ripgrep-16.0.0-x86_64-unknown-linux-musl.tar.gz)
+         70,890 stars · repo is 10y 9m old · licence Unlicense · release 16.0.0 published 14 days ago
+      ✓ in the GitHub OS curated catalog
+      ✓ sha256 verified (GitHub asset digest)
+      ✓ build provenance attestation found (verify with: gh attestation verify)
+      ✓ installed BurntSushi/ripgrep 16.0.0 → rg
+      :: sharkdp/fd v10.5.2  (fd-v10.5.2-x86_64-unknown-linux-musl.tar.gz)
+PASS  rg runs
+      ripgrep 16.0.0 (rev 669cb4c755)
+      
+      features:+pcre2
+      simd(compile):+SSE2,-SSSE3,-AVX2
+      simd(runtime):+SSE2,+SSSE3,+AVX2
+      
+      PCRE2 10.45 is available (JIT is available)
+PASS  fd runs
+      fd 10.5.2
+PASS  nvim runs
+      NVIM v0.12.7
+PASS  install any repo: sharkdp/hexyl
+      :: sharkdp/hexyl v0.17.0  (hexyl-v0.17.0-x86_64-unknown-linux-musl.tar.gz)
+         10,438 stars · repo is 8y 1m old · licence Apache-2.0 · release v0.17.0 published 296 days ago
+      ✓ sha256 verified (GitHub asset digest)
+      ✓ installed sharkdp/hexyl v0.17.0 → hexyl
+PASS  hexyl runs
+      ┌────────┬─────────────────────────┬─────────────────────────┬────────┬────────┐
+      │[90m00000000[39m│ [36m68 69 [32m0a               [39m ┊                        [39m │[36mhi[32m_     [39m┊        [39m│
+      └────────┴─────────────────────────┴─────────────────────────┴────────┴────────┘
+PASS  install a desktop app: localsend (AppImage)
+      :: localsend/localsend v1.19.0  (LocalSend-1.19.0-linux-x86-64.AppImage)
+         102,669 stars · repo is 3y 11m old · licence Apache-2.0 · release v1.19.0 published 13 days ago
+      ✓ in the GitHub OS curated catalog
+      ✓ sha256 verified (GitHub asset digest)
+      ✓ installed localsend/localsend v1.19.0 → localsend  [sandboxed]
+PASS  launcher entry created
+      /var/home/tester/.local/share/applications/ghos-localsend--localsend.desktop
+      Exec=/var/home/tester/.local/bin/localsend
+      Icon=/var/home/tester/.local/share/ghos/apps/localsend--localsend/v1.19.0/squashfs-root/localsend.png
+PASS  ghos list
+      BurntSushi/ripgrep   16.0.0         rg
+      localsend/localsend  v1.19.0        localsend  (sandboxed)
+      neovim/neovim        v0.12.7        nvim
+      sharkdp/fd           v10.5.2        fd
+      sharkdp/hexyl        v0.17.0        hexyl
+
+=== Sandbox ===
+PASS  install bat sandboxed
+      :: sharkdp/bat v0.27.0  (bat-v0.27.0-x86_64-unknown-linux-musl.tar.gz)
+         61,870 stars · repo is 8y 7m old · licence Apache-2.0 · release v0.27.0 published 9 days ago
+      ✓ in the GitHub OS curated catalog
+      ✓ sha256 verified (GitHub asset digest)
+      ✓ installed sharkdp/bat v0.27.0 → bat  [sandboxed]
+PASS  sandboxed bat can read the folder it runs in
+      visible
+PASS  sandboxed bat CANNOT read ~/secret.txt
+      [31m[bat error][0m: '/var/home/tester/secret.txt': No such file or directory (os error 2)
+
+=== Updates and removal ===
+PASS  update check
+      ✓ everything is up to date
+PASS  remove fd
+      ✓ removed sharkdp/fd
+PASS  export list
+      BurntSushi/ripgrep
+      localsend/localsend
+      neovim/neovim
+      sharkdp/bat
+      sharkdp/hexyl
+
+RESULT: 23 passed, 0 failed

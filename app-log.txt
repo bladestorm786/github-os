@@ -1,0 +1,269 @@
+Warning: Permanently added '[localhost]:2222' (ED25519) to the list of known hosts.
+libEGL warning: failed to get driver name for fd -1
+
+libEGL warning: MESA-LOADER: failed to retrieve device information
+
+libEGL warning: failed to get driver name for fd -1
+
+Authorization required, but no authorization protocol specified
+
+MESA: error: ZINK: failed to choose pdev
+libEGL warning: egl: failed to create dri2 screen
+
+(org.localsend.localsend_app:2): Atk-CRITICAL **: 15:31:57.835: atk_socket_embed: assertion 'plug_id != NULL' failed
+Gdk-Message: 15:31:57.904: Unable to load  from the cursor theme
+dynamic_color: Accent color detected.
+2026-12-07 15:31:57.947407    [INFO] [PersistenceService] Existing version: null
+2026-12-07 15:31:58.197673    [INFO] [TrayHelper] Using "assets/img/logo-32-white.png" as path of system tray icon
+
+(org.localsend.localsend_app:2): libayatana-appindicator-WARNING **: 15:31:58.199: Unable to get the session bus: Could not connect: No such file or directory
+
+(org.localsend.localsend_app:2): LIBDBUSMENU-GLIB-WARNING **: 15:31:58.199: Unable to get session bus: Could not connect: No such file or directory
+2026-12-07 15:31:58.236159    [INFO] [ChildIsolateMain] Child isolate is ready: DiscoveryIsolate (logLevel: INFO)
+2026-12-07 15:31:58.238136    [INFO] [ChildIsolateMain] Child isolate is ready: HttpUploadIsolate (logLevel: INFO)
+2026-12-07 15:31:58.239231    [INFO] [ChildIsolateMain] Child isolate is ready: HttpServerIsolate (logLevel: INFO)
+2026-12-07 15:31:58.385624    [INFO] [Server] Starting server...
+[ERROR:flutter/runtime/dart_vm_initializer.cc(40)] Unhandled Exception: SocketException: Connection failed (OS Error: No such file or directory, errno = 2), address = /var/run/dbus/system_bus_socket, port = 0
+#0      _NativeSocket.startConnect (dart:io-patch/socket_patch.dart:817)
+#1      _NativeSocket.connect (dart:io-patch/socket_patch.dart:1142)
+#2      _RawSocket.connect (dart:io-patch/socket_patch.dart:2256)
+#3      RawSocket.connect (dart:io-patch/socket_patch.dart:31)
+#4      DBusClient._openSocket (package:dbus/src/dbus_client.dart:784)
+#5      DBusClient._connect (package:dbus/src/dbus_client.dart:804)
+#6      DBusClient.callMethod (package:dbus/src/dbus_client.dart:624)
+#7      DBusClient.getNameOwner (package:dbus/src/dbus_client.dart:465)
+#8      DBusClient._findUniqueName (package:dbus/src/dbus_client.dart:641)
+#9      DBusSignalStream._onListen (package:dbus/src/dbus_client.dart:132)
+#10     _runGuarded (dart:async/stream_controller.dart:838)
+#11     _BroadcastStreamController._subscribe (dart:async/broadcast_stream_controller.dart:220)
+#12     _ControllerStream._createSubscription (dart:async/stream_controller.dart:854)
+#13     _StreamImpl.listen (dart:async/stream_impl.dart:516)
+#14     DBusSignalStream.listen (package:dbus/src/dbus_client.dart:124)
+#15     new _ForwardingStreamSubscription (dart:async/stream_pipe.dart:141)
+#16     _ForwardingStream._createSubscription (dart:async/stream_pipe.dart:105)
+#17     _ForwardingStream.listen (dart:async/stream_pipe.dart:96)
+#18     NetworkManagerClient.connect (package:nm/src/network_manager_client.dart:2303)
+#19     new _NetworkManagerClientSession (package:connectivity_plus/src/connectivity_plus_linux.dart:117)
+#20     ConnectivityPlusLinuxPlugin._startListenConnectivity (package:connectivity_plus/src/connectivity_plus_linux.dart:75)
+#21     _runGuarded (dart:async/stream_controller.dart:838)
+#22     _BroadcastStreamController._subscribe (dart:async/broadcast_stream_controller.dart:220)
+#23     _ControllerStream._createSubscription (dart:async/stream_controller.dart:854)
+#24     _StreamImpl.listen (dart:async/stream_impl.dart:516)
+#25     new _ForwardingStreamSubscription (dart:async/stream_pipe.dart:141)
+#26     new _StateStreamSubscription (dart:async/stream_pipe.dart:373)
+#27     _DistinctStream._createSubscription (dart:async/stream_pipe.dart:500)
+#28     _ForwardingStream.listen (dart:async/stream_pipe.dart:96)
+#29     InitLocalIpAction.reduce (package:localsend_app/provider/local_ip_provider.dart:53)
+#30     ReduxAction.wrapReduce (package:refena/src/action/redux_action.dart:260)
+#31     ReduxAction.internalWrapReduce (package:refena/src/action/redux_action.dart:266)
+#32     ReduxNotifier._dispatchWithResult (package:refena/src/notifier/types/redux_notifier.dart:179)
+#33     ReduxNotifier.dispatch (package:refena/src/notifier/types/redux_notifier.dart:70)
+#34     ReduxNotifier.postInit (package:refena/src/notifier/types/redux_notifier.dart:423)
+#35     RefenaContainer._getState (package:refena/src/container.dart:283)
+#36     RefenaContainer.anyNotifier (package:refena/src/container.dart:340)
+#37     WatchableRefImpl.watch (package:refena/src/ref.dart:283)
+#38     ContextRefExt.watch (package:refena_flutter/src/extension.dart:50)
+#39     _ReceiveTabState.build (package:localsend_app/pages/tabs/receive_tab.dart:58)
+#40     StatefulElement.build (package:flutter/src/widgets/framework.dart:5931)
+#41     ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5817)
+#42     StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5982)
+#43     Element.rebuild (package:flutter/src/widgets/framework.dart:5529)
+#44     ComponentElement._firstBuild (package:flutter/src/widgets/framework.dart:5799)
+#45     StatefulElement._firstBuild (package:flutter/src/widgets/framework.dart:5973)
+#46     ComponentElement.mount (package:flutter/src/widgets/framework.dart:5793)
+#47     Element.inflateWidget (package:flutter/src/widgets/framework.dart:4587)
+#48     Element.updateChild (package:flutter/src/widgets/framework.dart:4059)
+#49     SingleChildRenderObjectElement.mount (package:flutter/src/widgets/framework.dart:7115)
+#50     Element.inflateWidget (package:flutter/src/widgets/framework.dart:4587)
+#51     Element.updateChild (package:flutter/src/widgets/framework.dart:4059)
+#52     SingleChildRenderObjectElement.mount (package:flutter/src/widgets/framework.dart:7115)
+#53     Element.inflateWidget (package:flutter/src/widgets/framework.dart:4587)
+#54     Element.updateChild (package:flutter/src/widgets/framework.dart:4059)
+#55     ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841)
+#56     StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5982)
+#57     Element.rebuild (package:flutter/src/widgets/framework.dart:5529)
+#58     ComponentElement._firstBuild (package:flutter/src/widgets/framework.dart:5799)
+#59     StatefulElement._firstBuild (package:flutter/src/widgets/framework.dart:5973)
+#60     ComponentElement.mount (package:flutter/src/widgets/framework.dart:5793)
+#61     Element.inflateWidget (package:flutter/src/widgets/framework.dart:4587)
+#62     Element.updateChild (package:flutter/src/widgets/framework.dart:4059)
+#63     ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841)
+#64     Element.rebuild (package:flutter/src/widgets/framework.dart:5529)
+#65     ComponentElement._firstBuild (package:flutter/src/widgets/framework.dart:5799)
+#66     ComponentElement.mount (package:flutter/src/widgets/framework.dart:5793)
+#67     Element.inflateWidget (package:flutter/src/widgets/framework.dart:4587)
+#68     Element.updateChild (package:flutter/src/widgets/framework.dart:4059)
+#69     ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841)
+#70     Element.rebuild (package:flutter/src/widgets/framework.dart:5529)
+#71     ComponentElement._firstBuild (package:flutter/src/widgets/framework.dart:5799)
+#72     ComponentElement.mount (package:flutter/src/widgets/framework.dart:5793)
+#73     Element.inflateWidget (package:flutter/src/widgets/framework.dart:4587)
+#74     Element.updateChild (package:flutter/src/widgets/framework.dart:4059)
+#75     ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841)
+#76     StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5982)
+#77     Element.rebuild (package:flutter/src/widgets/framework.dart:5529)
+#78     ComponentElement._firstBuild (package:flutter/src/widgets/framework.dart:5799)
+#79     StatefulElement._firstBuild (package:flutter/src/widgets/framework.dart:5973)
+#80     ComponentElement.mount (package:flutter/src/widgets/framework.dart:5793)
+#81     Element.inflateWidget (package:flutter/src/widgets/framework.dart:4587)
+#82     Element.updateChild (package:flutter/src/widgets/framework.dart:4059)
+#83     ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841)
+#84     Element.rebuild (package:flutter/src/widgets/framework.dart:5529)
+#85     ComponentElement._firstBuild (package:flutter/src/widgets/framework.dart:5799)
+#86     ComponentElement.mount (package:flutter/src/widgets/framework.dart:5793)
+#87     Element.inflateWidget (package:flutter/src/widgets/framework.dart:4587)
+#88     Element.updateChild (package:flutter/src/widgets/framework.dart:4059)
+#89     SliverMultiBoxAdaptorElement.updateChild (package:flutter/src/widgets/sliver.dart:1086)
+#90     SliverMultiBoxAdaptorElement.createChild.<anonymous closure> (package:flutter/src/widgets/sliver.dart:1071)
+#91     BuildOwner.buildScope (package:flutter/src/widgets/framework.dart:3101)
+#92     SliverMultiBoxAdaptorElement.createChild (package:flutter/src/widgets/sliver.dart:1061)
+#93     RenderSliverMultiBoxAdaptor._createOrObtainChild.<anonymous closure> (package:flutter/src/rendering/sliver_multi_box_adaptor.dart:368)
+#94     RenderObject.invokeLayoutCallback.<anonymous closure> (package:flutter/src/rendering/object.dart:2887)
+#95     PipelineOwner._enableMutationsToDirtySubtrees (package:flutter/src/rendering/object.dart:1223)
+#96     RenderObject.invokeLayoutCallback (package:flutter/src/rendering/object.dart:2886)
+#97     RenderSliverMultiBoxAdaptor._createOrObtainChild (package:flutter/src/rendering/sliver_multi_box_adaptor.dart:357)
+#98     RenderSliverMultiBoxAdaptor.addInitialChild (package:flutter/src/rendering/sliver_multi_box_adaptor.dart:455)
+#99     RenderSliverFixedExtentBoxAdaptor.performLayout (package:flutter/src/rendering/sliver_fixed_extent_list.dart:319)
+#100    RenderObject.layout (package:flutter/src/rendering/object.dart:2768)
+#101    RenderSliverEdgeInsetsPadding.performLayout (package:flutter/src/rendering/sliver_padding.dart:133)
+#102    _RenderSliverFractionalPadding.performLayout (package:flutter/src/widgets/sliver_fill.dart:162)
+#103    RenderObject.layout (package:flutter/src/rendering/object.dart:2768)
+#104    RenderViewportBase.layoutChildSequence (package:flutter/src/rendering/viewport.dart:673)
+#105    RenderViewport._attemptLayout (package:flutter/src/rendering/viewport.dart:1684)
+#106    RenderViewport.performLayout (package:flutter/src/rendering/viewport.dart:1575)
+#107    RenderObject.layout (package:flutter/src/rendering/object.dart:2768)
+#108    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:118)
+#109    RenderObject.layout (package:flutter/src/rendering/object.dart:2768)
+#110    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:118)
+#111    RenderObject.layout (package:flutter/src/rendering/object.dart:2768)
+#112    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:118)
+#113    RenderObject.layout (package:flutter/src/rendering/object.dart:2768)
+#114    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:118)
+#115    RenderObject.layout (package:flutter/src/rendering/object.dart:2768)
+#116    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:118)
+#117    RenderObject.layout (package:flutter/src/rendering/object.dart:2768)
+#118    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:118)
+#119    RenderObject.layout (package:flutter/src/rendering/object.dart:2768)
+#120    ChildLayoutHelper.layoutChild (package:flutter/src/rendering/layout_helper.dart:62)
+#121    RenderStack._computeSize (package:flutter/src/rendering/stack.dart:645)
+#122    RenderStack.performLayout (package:flutter/src/rendering/stack.dart:680)
+#123    RenderObject.layout (package:flutter/src/rendering/object.dart:2768)
+#124    RenderPadding.performLayout (package:flutter/src/rendering/shifted_box.dart:262)
+#125    RenderObject.layout (package:flutter/src/rendering/object.dart:2768)
+#126    ChildLayoutHelper.layoutChild (package:flutter/src/rendering/layout_helper.dart:62)
+#127    RenderFlex._computeSizes (package:flutter/src/rendering/flex.dart:1275)
+#128    RenderFlex.performLayout (package:flutter/src/rendering/flex.dart:1329)
+#129    RenderObject.layout (package:flutter/src/rendering/object.dart:2768)
+#130    MultiChildLayoutDelegate.layoutChild (package:flutter/src/rendering/custom_layout.dart:180)
+#131    _ScaffoldLayout.performLayout (package:flutter/src/material/scaffold.dart:1113)
+#132    MultiChildLayoutDelegate._callPerformLayout (package:flutter/src/rendering/custom_layout.dart:246)
+#133    RenderCustomMultiChildLayoutBox.performLayout (package:flutter/src/rendering/custom_layout.dart:417)
+#134    RenderObject.layout (package:flutter/src/rendering/object.dart:2768)
+#135    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:118)
+#136    RenderObject.layout (package:flutter/src/rendering/object.dart:2768)
+#137    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:118)
+#138    _RenderCustomClip.performLayout (package:flutter/src/rendering/proxy_box.dart:1549)
+#139    RenderObject.layout (package:flutter/src/rendering/object.dart:2768)
+#140    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:118)
+#141    RenderObject.layout (package:flutter/src/rendering/object.dart:2768)
+#142    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:118)
+#143    RenderObject.layout (package:flutter/src/rendering/object.dart:2768)
+#144    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:118)
+#145    RenderObject.layout (package:flutter/src/rendering/object.dart:2768)
+#146    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:118)
+#147    RenderObject.layout (package:flutter/src/rendering/object.dart:2768)
+#148    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:118)
+#149    RenderOffstage.performLayout (package:flutter/src/rendering/proxy_box.dart:3923)
+#150    RenderObject.layout (package:flutter/src/rendering/object.dart:2768)
+#151    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:118)
+#152    RenderObject.layout (package:flutter/src/rendering/object.dart:2768)
+#153    _RenderTheaterMixin.layoutChild (package:flutter/src/widgets/overlay.dart:1084)
+#154    _RenderTheater.performLayout (package:flutter/src/widgets/overlay.dart:1429)
+#155    RenderObject._layoutWithoutResize (package:flutter/src/rendering/object.dart:2616)
+#156    PipelineOwner.flushLayout (package:flutter/src/rendering/object.dart:1174)
+#157    PipelineOwner.flushLayout (package:flutter/src/rendering/object.dart:1187)
+#158    RendererBinding.drawFrame (package:flutter/src/rendering/binding.dart:629)
+#159    WidgetsBinding.drawFrame (package:flutter/src/widgets/binding.dart:1304)
+#160    RendererBinding._handlePersistentFrameCallback (package:flutter/src/rendering/binding.dart:495)
+#161    SchedulerBinding._invokeFrameCallback (package:flutter/src/scheduler/binding.dart:1430)
+#162    SchedulerBinding.handleDrawFrame (package:flutter/src/scheduler/binding.dart:1345)
+#163    SchedulerBinding._handleDrawFrame (package:flutter/src/scheduler/binding.dart:1198)
+#164    _invoke (dart:ui/hooks.dart:356)
+#165    PlatformDispatcher._drawFrame (dart:ui/platform_dispatcher.dart:444)
+#166    _drawFrame (dart:ui/hooks.dart:328)
+
+[ERROR:flutter/runtime/dart_vm_initializer.cc(40)] Unhandled Exception: SocketException: Connection failed (OS Error: No such file or directory, errno = 2), address = /var/run/dbus/system_bus_socket, port = 0
+#0      _NativeSocket.startConnect (dart:io-patch/socket_patch.dart:817)
+#1      _NativeSocket.connect (dart:io-patch/socket_patch.dart:1142)
+#2      _RawSocket.connect (dart:io-patch/socket_patch.dart:2256)
+#3      RawSocket.connect (dart:io-patch/socket_patch.dart:31)
+#4      DBusClient._openSocket (package:dbus/src/dbus_client.dart:784)
+#5      DBusClient._connect (package:dbus/src/dbus_client.dart:804)
+#6      DBusClient.callMethod (package:dbus/src/dbus_client.dart:624)
+#7      DBusClient.getNameOwner (package:dbus/src/dbus_client.dart:465)
+#8      DBusClient._findUniqueName (package:dbus/src/dbus_client.dart:641)
+#9      DBusSignalStream._onListen (package:dbus/src/dbus_client.dart:132)
+#10     _runGuarded (dart:async/stream_controller.dart:838)
+#11     _BroadcastStreamController._subscribe (dart:async/broadcast_stream_controller.dart:220)
+#12     _ControllerStream._createSubscription (dart:async/stream_controller.dart:854)
+#13     _StreamImpl.listen (dart:async/stream_impl.dart:516)
+#14     DBusSignalStream.listen (package:dbus/src/dbus_client.dart:124)
+#15     new _ForwardingStreamSubscription (dart:async/stream_pipe.dart:141)
+#16     _ForwardingStream._createSubscription (dart:async/stream_pipe.dart:105)
+#17     _ForwardingStream.listen (dart:async/stream_pipe.dart:96)
+#18     NetworkManagerClient.connect (package:nm/src/network_manager_client.dart:2303)
+#19     NetworkInfoPlusLinuxPlugin._getConnectionValue (package:network_info_plus/src/network_info_plus_linux.dart:87)
+#20     NetworkInfoPlusLinuxPlugin.getWifiIP (package:network_info_plus/src/network_info_plus_linux.dart:34)
+#21     NetworkInfo.getWifiIP (package:network_info_plus/network_info_plus.dart:63)
+#22     _getIp (package:localsend_app/provider/local_ip_provider.dart:89)
+#23     FetchLocalIpAction.reduce (package:localsend_app/provider/local_ip_provider.dart:73)
+#24     AsyncReduxAction.wrapReduce (package:refena/src/action/redux_action.dart:292)
+#25     AsyncReduxAction.internalWrapReduce (package:refena/src/action/redux_action.dart:298)
+#26     ReduxNotifier._dispatchAsyncWithResult (package:refena/src/notifier/types/redux_notifier.dart:358)
+<asynchronous suspension>
+#27     ReduxNotifier.dispatchAsync (package:refena/src/notifier/types/redux_notifier.dart:231)
+<asynchronous suspension>
+
+
+(org.localsend.localsend_app:2): Gtk-CRITICAL **: 15:31:58.387: gtk_widget_get_scale_factor: assertion 'GTK_IS_WIDGET (widget)' failed
+2026-12-07 15:31:58.425942    [INFO] [Server] Server started. (Port: 53317, HTTPS only)
+Dec 07 15:31:57 ip-10-0-2-15.us-west-2.compute.internal gnome-shell[4520]: > Warning:          Virtual modifier Hyper multiply defined
+Dec 07 15:31:57 ip-10-0-2-15.us-west-2.compute.internal gnome-shell[4520]: >                   Using 0, ignoring 0
+Dec 07 15:31:57 ip-10-0-2-15.us-west-2.compute.internal gnome-shell[4520]: > Warning:          Virtual modifier ScrollLock multiply defined
+Dec 07 15:31:57 ip-10-0-2-15.us-west-2.compute.internal gnome-shell[4520]: >                   Using 0, ignoring 0
+Dec 07 15:31:57 ip-10-0-2-15.us-west-2.compute.internal gnome-shell[4520]: > Warning:          Could not resolve keysym XF86OK
+Dec 07 15:31:57 ip-10-0-2-15.us-west-2.compute.internal gnome-shell[4520]: > Warning:          Could not resolve keysym XF86GoTo
+Dec 07 15:31:57 ip-10-0-2-15.us-west-2.compute.internal gnome-shell[4520]: > Warning:          Could not resolve keysym XF86VendorLogo
+Dec 07 15:31:57 ip-10-0-2-15.us-west-2.compute.internal gnome-shell[4520]: > Warning:          Could not resolve keysym XF86MediaSelectProgramGuide
+Dec 07 15:31:57 ip-10-0-2-15.us-west-2.compute.internal gnome-shell[4520]: > Warning:          Could not resolve keysym XF86MediaSelectProgramGuide
+Dec 07 15:31:57 ip-10-0-2-15.us-west-2.compute.internal gnome-shell[4520]: > Warning:          Could not resolve keysym XF86MediaSelectHome
+Dec 07 15:31:57 ip-10-0-2-15.us-west-2.compute.internal gnome-shell[4520]: > Warning:          Could not resolve keysym XF86MediaLanguageMenu
+Dec 07 15:31:57 ip-10-0-2-15.us-west-2.compute.internal gnome-shell[4520]: > Warning:          Could not resolve keysym XF86MediaTitleMenu
+Dec 07 15:31:57 ip-10-0-2-15.us-west-2.compute.internal gnome-shell[4520]: > Warning:          Could not resolve keysym XF86AudioChannelMode
+Dec 07 15:31:57 ip-10-0-2-15.us-west-2.compute.internal gnome-shell[4520]: > Warning:          Could not resolve keysym XF86MediaSelectPC
+Dec 07 15:31:57 ip-10-0-2-15.us-west-2.compute.internal gnome-shell[4520]: > Warning:          Could not resolve keysym XF86MediaSelectTV
+Dec 07 15:31:57 ip-10-0-2-15.us-west-2.compute.internal gnome-shell[4520]: > Warning:          Could not resolve keysym XF86MediaSelectCable
+Dec 07 15:31:57 ip-10-0-2-15.us-west-2.compute.internal gnome-shell[4520]: > Warning:          Could not resolve keysym XF86MediaSelectVCR
+Dec 07 15:31:57 ip-10-0-2-15.us-west-2.compute.internal gnome-shell[4520]: > Warning:          Could not resolve keysym XF86MediaSelectVCRPlus
+Dec 07 15:31:57 ip-10-0-2-15.us-west-2.compute.internal gnome-shell[4520]: > Warning:          Could not resolve keysym XF86MediaSelectSatellite
+Dec 07 15:31:57 ip-10-0-2-15.us-west-2.compute.internal gnome-shell[4520]: > Warning:          Could not resolve keysym XF86MediaSelectTape
+Dec 07 15:31:57 ip-10-0-2-15.us-west-2.compute.internal gnome-shell[4520]: > Warning:          Could not resolve keysym XF86MediaSelectRadio
+Dec 07 15:31:57 ip-10-0-2-15.us-west-2.compute.internal gnome-shell[4520]: > Warning:          Could not resolve keysym XF86MediaSelectTuner
+Dec 07 15:31:57 ip-10-0-2-15.us-west-2.compute.internal gnome-shell[4520]: > Warning:          Could not resolve keysym XF86MediaPlayer
+Dec 07 15:31:57 ip-10-0-2-15.us-west-2.compute.internal gnome-shell[4520]: > Warning:          Could not resolve keysym XF86MediaSelectTeletext
+Dec 07 15:31:57 ip-10-0-2-15.us-west-2.compute.internal gnome-shell[4520]: > Warning:          Could not resolve keysym XF86MediaSelectAuxiliary
+Dec 07 15:31:57 ip-10-0-2-15.us-west-2.compute.internal gnome-shell[4520]: > Warning:          Could not resolve keysym XF86MediaPlaySlow
+Dec 07 15:31:57 ip-10-0-2-15.us-west-2.compute.internal gnome-shell[4520]: > Warning:          Could not resolve keysym XF86NumberEntryMode
+Dec 07 15:31:57 ip-10-0-2-15.us-west-2.compute.internal gnome-shell[4520]: > Warning:          Could not resolve keysym XF86RefreshRateToggle
+Dec 07 15:31:57 ip-10-0-2-15.us-west-2.compute.internal gnome-shell[4520]: > Warning:          Could not resolve keysym XF86Accessibility
+Dec 07 15:31:57 ip-10-0-2-15.us-west-2.compute.internal gnome-shell[4520]: > Warning:          Could not resolve keysym XF86DoNotDisturb
+Dec 07 15:31:57 ip-10-0-2-15.us-west-2.compute.internal gnome-shell[4520]: Errors from xkbcomp are not fatal to the X server
+Dec 07 15:31:57 ip-10-0-2-15.us-west-2.compute.internal systemd[1078]: Starting org.gnome.SettingsDaemon.XSettings.service - GNOME XSettings service...
+Dec 07 15:31:57 ip-10-0-2-15.us-west-2.compute.internal systemd[1078]: Started org.gnome.SettingsDaemon.XSettings.service - GNOME XSettings service.
+Dec 07 15:31:57 ip-10-0-2-15.us-west-2.compute.internal systemd[1078]: Reached target gnome-session-x11-services-ready.target - GNOME session X11 services.
+Dec 07 15:31:57 ip-10-0-2-15.us-west-2.compute.internal systemd[1078]: org.gnome.SettingsDaemon.XSettings.target - GNOME XSettings target is inactive.
+Dec 07 15:31:57 ip-10-0-2-15.us-west-2.compute.internal gsd-xsettings[4521]: Failed to get current UI scaling factor: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Destination does not exist
+Dec 07 15:31:57 ip-10-0-2-15.us-west-2.compute.internal gnome-shell[4527]: libEGL warning: DRI3 error: Could not get DRI3 device
+Dec 07 15:31:57 ip-10-0-2-15.us-west-2.compute.internal gnome-shell[4527]: libEGL warning: Ensure your X server supports DRI3 to get accelerated rendering
+Dec 07 15:32:20 ip-10-0-2-15.us-west-2.compute.internal systemd[1078]: Starting dconf.service - User preferences database...
+Dec 07 15:32:20 ip-10-0-2-15.us-west-2.compute.internal systemd[1078]: Started dconf.service - User preferences database.
